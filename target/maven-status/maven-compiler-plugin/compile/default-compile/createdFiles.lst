@@ -6,4 +6,5 @@ com/psy/LoggingAspect.class
 com/psy/proxies/CommentNotificatioProxy.class
 com/psy/Comment.class
 com/psy/repositories/CommentRepository.class
+com/psy/services/ToLog.class
 com/psy/App.class

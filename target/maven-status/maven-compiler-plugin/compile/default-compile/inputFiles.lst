@@ -3,5 +3,6 @@
 /home/zdiouri/Desktop/my-app/src/main/java/com/psy/services/CommentService.java
 /home/zdiouri/Desktop/my-app/src/main/java/com/psy/proxies/EmailCommentNotificationProxy.java
 /home/zdiouri/Desktop/my-app/src/main/java/com/psy/repositories/CommentRepository.java
+/home/zdiouri/Desktop/my-app/src/main/java/com/psy/services/ToLog.java
 /home/zdiouri/Desktop/my-app/src/main/java/com/psy/Comment.java
 /home/zdiouri/Desktop/my-app/src/main/java/com/psy/proxies/CommentNotificatioProxy.java

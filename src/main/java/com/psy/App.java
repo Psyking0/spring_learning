@@ -20,7 +20,7 @@ import com.psy.services.CommentService;
 
 public class App 
 {
-    private static Logger logger = LoggerFactory.getLogger(App.class.getName());
+    // private static Logger logger = LoggerFactory.getLogger(App.class.getName());
     public static void main( String[] args ){
         var context  = new AnnotationConfigApplicationContext(ProjectConfiguration.class);
         // context.close();
@@ -33,8 +33,10 @@ public class App
         comment.setAuthor("koko");
         comment.setText("lolololol");
         System.out.println("HEllo");
-        String value = commentService.publishComment(comment);
-        logger.info(value);
+        commentService.publishComment(comment);
+        commentService.deleteComment(comment);
+        commentService.editComment(comment);
+        // logger.info(value);
     }
 }
 
@@ -56,18 +58,19 @@ class ProjectConfiguration {
 class LoggingAspect {
     private static final Logger logger = LoggerFactory.getLogger(LoggingAspect.class.getName());
 
-    @Around("execution(* com.psy.services.*.*(..))")
+    @Around("@annotation(com.psy.services.ToLog)")
     public Object log(ProceedingJoinPoint joinPoint)throws Throwable{
         String methodname = joinPoint.getSignature().getName();
         Object [] args = joinPoint.getArgs();
 
         logger.info("Method "+ methodname + " with params " + Arrays.asList(args) +" will Exec");
-        Comment comment = new Comment();
-        comment.setAuthor("JOJO");
-        comment.setText("JOJO is great");
-        Object [] newArg = {comment}; 
-        Object returnedByObject = joinPoint.proceed(newArg);
-        logger.info("After Method Execution: " +returnedByObject );
-        return "FAILED";
+        // Comment comment = new Comment();
+        // comment.setAuthor("JOJO");
+        // comment.setText("JOJO is great");
+        // Object [] newArg = {comment}; 
+        Object returnedByObject = joinPoint.proceed();
+
+        logger.info("After Method Execution: " + returnedByObject );
+        return returnedByObject;
     }   
 }
