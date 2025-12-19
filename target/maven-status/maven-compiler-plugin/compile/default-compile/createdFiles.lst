@@ -2,6 +2,7 @@ com/psy/repositories/DBCommentRepository.class
 com/psy/proxies/EmailCommentNotificationProxy.class
 com/psy/ProjectConfiguration.class
 com/psy/services/CommentService.class
+com/psy/LoggingAspect.class
 com/psy/proxies/CommentNotificatioProxy.class
 com/psy/Comment.class
 com/psy/repositories/CommentRepository.class
