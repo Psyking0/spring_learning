@@ -12,6 +12,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 // import com.psy.proxies.EmailCommentNotificationProxy;
@@ -20,7 +21,7 @@ import com.psy.services.CommentService;
 
 public class App 
 {
-    // private static Logger logger = LoggerFactory.getLogger(App.class.getName());
+    private static Logger logger = LoggerFactory.getLogger(App.class.getName());
     public static void main( String[] args ){
         var context  = new AnnotationConfigApplicationContext(ProjectConfiguration.class);
         // context.close();
@@ -33,10 +34,10 @@ public class App
         comment.setAuthor("koko");
         comment.setText("lolololol");
         System.out.println("HEllo");
-        commentService.publishComment(comment);
+        String value = commentService.publishComment(comment);
         commentService.deleteComment(comment);
         commentService.editComment(comment);
-        // logger.info(value);
+        logger.info(value);
     }
 }
 
@@ -55,6 +56,7 @@ class ProjectConfiguration {
 
 @Aspect
 @Component
+@Order(1)
 class LoggingAspect {
     private static final Logger logger = LoggerFactory.getLogger(LoggingAspect.class.getName());
 
@@ -73,4 +75,19 @@ class LoggingAspect {
         logger.info("After Method Execution: " + returnedByObject );
         return returnedByObject;
     }   
+}
+
+@Aspect
+@Component
+@Order(2)
+class SecurityAspect {
+    private static final Logger logger = LoggerFactory.getLogger(SecurityAspect.class.getName());
+
+    @Around(value = "@annotation(com.psy.services.ToLog)")
+    public Object secure(ProceedingJoinPoint jointpoint) throws Throwable {
+        logger.info("security Aspect: Calling the intercepted method");
+        Object returnedValue = jointpoint.proceed();
+        logger.info("Security Aspect: Method executed and returned "+ returnedValue);
+        return returnedValue;
+    }
 }

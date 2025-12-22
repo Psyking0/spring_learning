@@ -8,3 +8,4 @@ com/psy/Comment.class
 com/psy/repositories/CommentRepository.class
 com/psy/services/ToLog.class
 com/psy/App.class
+com/psy/SecurityAspect.class
